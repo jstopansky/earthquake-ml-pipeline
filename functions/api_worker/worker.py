@@ -1,5 +1,6 @@
 import requests
 from schemas import UsgsEventQueryParams
+from gcp_helpers import write_json_to_gcs
 
 EARTHQUAKE_BASE_URL = "https://earthquake.usgs.gov/fdsnws/event/1/"
 
@@ -12,7 +13,4 @@ def get_earthquake_data(params: UsgsEventQueryParams) -> dict | str:
         params=query_dict
     )
     response.raise_for_status()
-
-    if params.format == "geojson":
-        return response.json()
-    return response.text
+    write_json_to_gcs("jhs-earthquake-events", "test_data.json", response.json())

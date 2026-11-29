@@ -26,12 +26,14 @@ name = "api-worker"
 version = "0.1.0"
 source = { virtual = "functions/api_worker" }
 dependencies = [
+    { name = "gcp-helpers" },
     { name = "pydantic" },
     { name = "requests" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "gcp-helpers", editable = "gcp_helpers" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "requests", specifier = ">=2.34.2" },
 ]
@@ -327,7 +329,7 @@ wheels = [
 [[package]]
 name = "gcp-helpers"
 version = "0.1.0"
-source = { virtual = "gcp_helpers" }
+source = { editable = "gcp_helpers" }
 dependencies = [
     { name = "google-cloud-storage" },
 ]
