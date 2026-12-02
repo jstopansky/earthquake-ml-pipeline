@@ -8,7 +8,7 @@ rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR"
 
 cp "$REPO_ROOT"/functions/api_worker/*.py "$BUILD_DIR/"
-cp -r "$REPO_ROOT/gcp_helpers/gcp_helpers" "$BUILD_DIR/"
+cp -r "$REPO_ROOT/gcp_helpers/src/gcp_helpers" "$BUILD_DIR/"
 rm -rf "$BUILD_DIR/gcp_helpers/__pycache__"
 
 uv --directory "$REPO_ROOT" export \
